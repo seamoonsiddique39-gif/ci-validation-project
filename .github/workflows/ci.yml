@@ -1,0 +1,29 @@
+name: CI Pipeline
+
+on: [push]
+
+jobs:
+  validation-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Build Project
+        run: echo "Building project..."
+
+      - name: Run Tests
+        run: echo "Running tests..."
+
+      - name: Validation Step
+        run: echo "Validating system..."
+
+      - name: Create Report
+        run: echo "Validation Done" > report.txt
+
+      - name: Upload Report
+        uses: actions/upload-artifact@v3
+        with:
+          name: validation-report
+          path: report.txt
